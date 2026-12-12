@@ -1,3 +1,22 @@
 spring:
   application:
     name: spring-ai-agent-demo
+  threads:
+    virtual:
+      enabled: true
+  mvc:
+    problemdetails:
+      enabled: true
+  datasource:
+    url: jdbc:sqlite:copilot.db
+  sql:
+    init:
+      mode: always
+  ai:
+    anthropic:
+      # Never commit a key: it is read from the environment.
+      api-key: ${ANTHROPIC_API_KEY}
+
+copilot:
+  models:
+    extraction: claude-sonnet-5-5

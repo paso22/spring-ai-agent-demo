@@ -6,10 +6,10 @@
 
 **Status:** ready-for-agent
 
-- [ ] Submitting a Base CV plus optional notes returns a draft Profile with contact, summary, roles with Achievements, skills, education, certifications and projects, and nothing is saved
-- [ ] Every role, Achievement, skill and project in the draft has a stable id
-- [ ] Saving a Profile stores it in SQLite (as a single JSON document) via `JdbcClient`, and fetching returns exactly what was saved
-- [ ] Fetching before any Profile is saved returns a not-found error
-- [ ] Each model step's model is configurable in application configuration, with the extraction step defaulting to Sonnet 5.5, and the API key comes from the environment
-- [ ] The test harness runs the full context through MockMvc with a scripted fake model keyed by step, a temporary SQLite file, and no network calls
-- [ ] One `live` test runs extraction against the real model, excluded by default and run only on explicit opt-in with an API key present
+- [x] Submitting a Base CV plus optional notes returns a draft Profile with contact, summary, roles with Achievements, skills, education, certifications and projects, and nothing is saved
+- [x] Every role, Achievement, skill and project in the draft has a stable id
+- [x] Saving a Profile stores it in SQLite (as a single JSON document) via `JdbcClient`, and fetching returns exactly what was saved
+- [x] Fetching before any Profile is saved returns a not-found error
+- [x] Each model step's model is configurable in application configuration, with the extraction step defaulting to Sonnet 5.5, and the API key comes from the environment
+- [x] The test harness runs the full context through MockMvc with a scripted fake model keyed by step, a temporary SQLite file, and no network calls
+- [x] One `live` test runs extraction against the real model, excluded by default and run only on explicit opt-in with an API key present
