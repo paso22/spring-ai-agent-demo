@@ -1,4 +1,4 @@
-package ge.paso22.springaiagentdemo.model;
+package ge.paso22.springaiagentdemo.agent;
 
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.boot.context.properties.bind.DefaultValue;

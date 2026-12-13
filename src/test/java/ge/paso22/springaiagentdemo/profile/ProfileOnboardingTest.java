@@ -3,7 +3,7 @@ package ge.paso22.springaiagentdemo.profile;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import com.jayway.jsonpath.JsonPath;
-import ge.paso22.springaiagentdemo.model.ModelStep;
+import ge.paso22.springaiagentdemo.agent.ModelStep;
 import ge.paso22.springaiagentdemo.support.ApiTest;
 import java.util.List;
 import org.junit.jupiter.api.Test;

@@ -18,3 +18,7 @@ Rules the reviewer enforces on every diff. Tooling-enforced rules don't belong h
 ## Descriptive names
 
 - **No single-letter or abbreviated names.** Variables, parameters, lambda parameters and caught exceptions are named for what they hold (`role`, `achievement`, `exception`, `databaseFile`), never `r`, `a`, `e`, `db` or `pr`. Short real words such as `id` are fine.
+
+## Architecture (ADR-0003)
+
+- **Framework code stays in the `agent` adapter.** `ArchitectureTest` enforces the mechanical part. What the reviewer checks: a feature needing a model step declares a small interface in its own package, worded in the glossary's terms (e.g. `ProfileExtractor`), and the `agent` package implements it. Don't add ports for things that don't vary (storage, REST).

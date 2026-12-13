@@ -1,4 +1,4 @@
-package ge.paso22.springaiagentdemo.model;
+package ge.paso22.springaiagentdemo.agent;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.ai.anthropic.AnthropicChatOptions;

@@ -1,7 +1,7 @@
 package ge.paso22.springaiagentdemo.support;
 
-import ge.paso22.springaiagentdemo.model.ModelStep;
-import ge.paso22.springaiagentdemo.model.StepModels;
+import ge.paso22.springaiagentdemo.agent.ModelStep;
+import ge.paso22.springaiagentdemo.agent.StepModels;
 import java.util.ArrayDeque;
 import java.util.Deque;
 import java.util.EnumMap;
