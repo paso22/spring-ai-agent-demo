@@ -116,6 +116,41 @@ class ProfileOnboardingTest extends ApiTest {
   }
 
   @Test
+  void extractingWithoutABaseCvIsRejected() {
+    assertThat(
+            mvc.post()
+                .uri("/profile/draft")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("""
+                    {"baseCv": "  ", "notes": "Only notes."}
+                    """))
+        .hasStatus(HttpStatus.BAD_REQUEST)
+        .bodyJson()
+        .extractingPath("$.detail")
+        .asString()
+        .contains("Invalid request content");
+  }
+
+  @Test
+  void savingAProfileWithARoleMissingItsEmployerIsRejectedAndNothingIsSaved() {
+    assertThat(
+            mvc.put()
+                .uri("/profile")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(
+                    """
+                    {
+                      "contact": {"name": "Ada Lovelace"},
+                      "roles": [{"title": "Software Engineer", "start": "2021-03",
+                                 "current": true, "achievements": []}]
+                    }
+                    """))
+        .hasStatus(HttpStatus.BAD_REQUEST);
+
+    assertThat(mvc.get().uri("/profile")).hasStatus(HttpStatus.NOT_FOUND);
+  }
+
+  @Test
   void fetchingBeforeAnyProfileIsSavedIsNotFound() {
     assertThat(mvc.get().uri("/profile"))
         .hasStatus(HttpStatus.NOT_FOUND)

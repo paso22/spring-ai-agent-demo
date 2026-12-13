@@ -1,5 +1,7 @@
 package ge.paso22.springaiagentdemo.profile;
 
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -9,13 +11,10 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/profile")
+@RequiredArgsConstructor
 class ProfileController {
 
   private final ProfileService profiles;
-
-  ProfileController(ProfileService profiles) {
-    this.profiles = profiles;
-  }
 
   @GetMapping
   Profile get() {
@@ -23,14 +22,12 @@ class ProfileController {
   }
 
   @PutMapping
-  Profile save(@RequestBody Profile profile) {
+  Profile save(@Valid @RequestBody Profile profile) {
     return profiles.save(profile);
   }
 
   @PostMapping("/draft")
-  Profile extractDraft(@RequestBody ExtractionRequest request) {
+  Profile extractDraft(@Valid @RequestBody ExtractionRequest request) {
     return profiles.extractDraft(request.baseCv(), request.notes());
   }
-
-  record ExtractionRequest(String baseCv, String notes) {}
 }

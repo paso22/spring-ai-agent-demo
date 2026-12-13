@@ -1,3 +1,7 @@
+## Coding standards
+
+Follow `CODING_STANDARDS.md` when writing code; `/code-review` enforces it.
+
 ## Agent skills
 
 ### Issue tracker

@@ -13,11 +13,11 @@ final class TemporaryDatabase {
 
   static void register(DynamicPropertyRegistry registry) {
     try {
-      Path db = Files.createTempFile("copilot-test-", ".db");
-      db.toFile().deleteOnExit();
-      registry.add("spring.datasource.url", () -> "jdbc:sqlite:" + db);
-    } catch (IOException e) {
-      throw new UncheckedIOException(e);
+      Path databaseFile = Files.createTempFile("copilot-test-", ".db");
+      databaseFile.toFile().deleteOnExit();
+      registry.add("spring.datasource.url", () -> "jdbc:sqlite:" + databaseFile);
+    } catch (IOException exception) {
+      throw new UncheckedIOException(exception);
     }
   }
 }

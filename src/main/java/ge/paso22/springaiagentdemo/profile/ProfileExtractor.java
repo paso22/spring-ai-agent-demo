@@ -2,12 +2,14 @@ package ge.paso22.springaiagentdemo.profile;
 
 import ge.paso22.springaiagentdemo.model.ModelStep;
 import ge.paso22.springaiagentdemo.model.StepModels;
+import lombok.RequiredArgsConstructor;
 import org.springframework.ai.agent.Agent;
 import org.springframework.ai.agent.chatclient.ChatClientAgent;
 import org.springframework.stereotype.Component;
 
 /** The extraction agent: Base CV plus notes in, Profile out. Ids are left to the caller. */
 @Component
+@RequiredArgsConstructor
 class ProfileExtractor {
 
   private static final String INSTRUCTIONS =
@@ -20,22 +22,21 @@ class ProfileExtractor {
       that may be missing from the Base CV. Leave every "id" field null.
       """;
 
-  private final Agent<String, Profile> agent;
-
-  ProfileExtractor(StepModels models) {
-    this.agent =
-        ChatClientAgent.builder(
-                models.chatClient(ModelStep.EXTRACTION).defaultSystem(INSTRUCTIONS).build())
-            .name("profile-extraction")
-            .outputType(Profile.class)
-            .build();
-  }
+  private final StepModels models;
 
   Profile extract(String baseCv, String notes) {
     var input = "Base CV:\n" + baseCv;
     if (notes != null && !notes.isBlank()) {
       input += "\n\nNotes:\n" + notes;
     }
-    return agent.result(input).output();
+    return agent().result(input).output();
+  }
+
+  private Agent<String, Profile> agent() {
+    return ChatClientAgent.builder(
+            models.chatClient(ModelStep.EXTRACTION).defaultSystem(INSTRUCTIONS).build())
+        .name("profile-extraction")
+        .outputType(Profile.class)
+        .build();
   }
 }

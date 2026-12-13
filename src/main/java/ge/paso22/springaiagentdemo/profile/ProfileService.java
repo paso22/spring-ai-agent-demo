@@ -1,19 +1,16 @@
 package ge.paso22.springaiagentdemo.profile;
 
 import java.util.UUID;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 /** The Profile module: extracts drafts and stores the single saved Profile. */
 @Service
+@RequiredArgsConstructor
 public class ProfileService {
 
   private final ProfileExtractor extractor;
   private final ProfileRepository repository;
-
-  ProfileService(ProfileExtractor extractor, ProfileRepository repository) {
-    this.extractor = extractor;
-    this.repository = repository;
-  }
 
   /** Extracts a draft Profile with fresh ids. Nothing is saved. */
   public Profile extractDraft(String baseCv, String notes) {
@@ -31,29 +28,34 @@ public class ProfileService {
     return profile;
   }
 
-  private static Profile withFreshIds(Profile p) {
+  private static Profile withFreshIds(Profile profile) {
     return new Profile(
-        p.contact(),
-        p.summary(),
-        p.roles().stream()
+        profile.contact(),
+        profile.summary(),
+        profile.roles().stream()
             .map(
-                r ->
-                    new Profile.Role(
+                role ->
+                    new Role(
                         newId(),
-                        r.employer(),
-                        r.title(),
-                        r.start(),
-                        r.end(),
-                        r.current(),
-                        r.achievements().stream()
-                            .map(a -> new Profile.Achievement(newId(), a.text()))
+                        role.employer(),
+                        role.title(),
+                        role.start(),
+                        role.end(),
+                        role.current(),
+                        role.achievements().stream()
+                            .map(achievement -> new Achievement(newId(), achievement.text()))
                             .toList()))
             .toList(),
-        p.skills().stream().map(s -> new Profile.Skill(newId(), s.name(), s.years())).toList(),
-        p.education(),
-        p.certifications(),
-        p.projects().stream()
-            .map(pr -> new Profile.Project(newId(), pr.name(), pr.description(), pr.technologies()))
+        profile.skills().stream()
+            .map(skill -> new Skill(newId(), skill.name(), skill.years()))
+            .toList(),
+        profile.education(),
+        profile.certifications(),
+        profile.projects().stream()
+            .map(
+                project ->
+                    new Project(
+                        newId(), project.name(), project.description(), project.technologies()))
             .toList());
   }
 
