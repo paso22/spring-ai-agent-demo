@@ -163,7 +163,7 @@ A single-user system, run locally and driven over a REST API, that keeps one sto
 
 ### Storage and durability
 
-- SQLite through Spring's `JdbcClient` (Spring Data JDBC has no SQLite dialect). The Profile is stored as a single JSON text column. Applications have their own table with state, Job Posting, Fit Report, current Drafts, Violations, Feedback history and usage, with JSON columns for nested values.
+- SQLite through Spring's `JdbcClient`, because storage is JSON documents with no relations for an ORM to map: Spring Data JDBC ships no SQLite dialect, and Hibernate's is community-maintained and untested in its CI (see `docs/research/orm-with-sqlite.md`). The Profile is stored as a single JSON text column. Applications have their own table with state, Job Posting, Fit Report, current Drafts, Violations, Feedback history and usage, with JSON columns for nested values.
 - Agent run state uses the framework's checkpoint support with the file checkpoint store (`spring-ai-agent-checkpoint` artifact, to be added). On startup, Applications in a paused state can be resumed from their checkpoint by their run identification.
 - The run identification of each Application's agent run is stored with the Application so that decisions can resume it.
 
