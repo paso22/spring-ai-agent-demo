@@ -1,15 +1,11 @@
 # Coding standards
 
-Rules the reviewer enforces on every diff. Tooling-enforced rules don't belong here.
+Judgement calls the reviewer enforces on every diff. The build enforces the mechanical rules: `config/checkstyle.xml` (one type per file, no hand-written bean constructors, names of three letters or more) and `ArchitectureTest`.
 
 ## Lombok over boilerplate
 
-- **Dependency injection uses `@RequiredArgsConstructor`.** Declare collaborators as `private final` fields and annotate the class; never hand-write an injection constructor. A bean that needs to derive something from its dependencies keeps the dependency as a field and derives it in a method, rather than doing the work in a hand-written constructor.
+- **Beans derive in methods, not constructors.** A bean that needs something built from a dependency keeps the dependency as a `private final` field and builds it in a method.
 - **Accessors use `@Getter` and `@Setter`.** Never hand-write a plain getter or setter on a class. Records are exempt: their accessors are already generated.
-
-## One type per file
-
-- **Every class, record, interface and enum gets its own file.** Never declare a type inside another type's file, nested or alongside it. This includes small request/response records, Spring `@TestConfiguration` classes (pull them in with `@Import`) and private helpers.
 
 ## Validate required inputs
 
@@ -17,7 +13,7 @@ Rules the reviewer enforces on every diff. Tooling-enforced rules don't belong h
 
 ## Descriptive names
 
-- **No single-letter or abbreviated names.** Variables, parameters, lambda parameters and caught exceptions are named for what they hold (`role`, `achievement`, `exception`, `databaseFile`), never `r`, `a`, `e`, `db` or `pr`. Short real words such as `id` are fine.
+- **Names say what they hold, unabbreviated**: `exception`, `databaseFile`, `request`, never `exc`, `dbFile` or `req`. This covers lambda parameters too.
 
 ## Architecture (ADR-0003)
 

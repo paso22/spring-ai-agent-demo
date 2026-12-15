@@ -4,7 +4,7 @@
 
 **Blocked by:** None (can start immediately)
 
-**Status:** ready-for-agent
+**Status:** done
 
 - [x] Submitting a Base CV plus optional notes returns a draft Profile with contact, summary, roles with Achievements, skills, education, certifications and projects, and nothing is saved
 - [x] Every role, Achievement, skill and project in the draft has a stable id
